@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-cairo);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ---------- base styles ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-cairo), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* يخلي السكاشن تقف صح تحت الهيدر */
+
+section {
+  scroll-margin-top: 100px;
+}
+
+/* تحسين الـ container */
+
+.container {
+  @apply mx-auto max-w-7xl;
+}
+
+/* تحسين الصور */
+
+img {
+  @apply max-w-full h-auto;
+}
+
+/* تحسين السكروول بار */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #10b981;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
