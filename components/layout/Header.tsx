@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { FaBars, FaTimes, FaWhatsapp } from 'react-icons/fa';
@@ -12,6 +13,8 @@ const navItems = [
   { name: 'آراء العملاء', href: '#testimonials', id: 'testimonials' },
   { name: 'تواصل معنا', href: '#contact', id: 'contact' },
 ];
+
+const WHATSAPP_NUMBER = '201103009599';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -45,11 +48,7 @@ export default function Header() {
   }, [sectionIds]);
 
   useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
@@ -63,23 +62,21 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'border-b border-slate-200/80 bg-white/92 shadow-lg backdrop-blur-xl'
-            : 'bg-white/75 backdrop-blur-md'
+            ? 'border-b border-slate-200/80 bg-white/90 shadow-xl backdrop-blur-xl'
+            : 'bg-white/80 backdrop-blur-md'
         }`}
       >
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex items-center justify-between py-3">
-            <Link href="/" className="group flex items-center gap-3" aria-label="العودة للرئيسية">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-xl font-black text-white shadow-lg transition-transform duration-300 group-hover:scale-105">
-                ص
-              </div>
-
-              <div className="leading-tight">
-                <p className="text-lg font-black text-slate-950">الصباغ</p>
-                <p className="text-[0.7rem] uppercase tracking-[0.24em] text-slate-500">
-                  EL SABBAGH CONTRACTING
-                </p>
-              </div>
+          <div className="flex items-center justify-between py-2">
+            <Link href="/" className="flex items-center" aria-label="العودة للرئيسية">
+              <Image
+                src="/images/logo.png"
+                alt="AL-SABBAGH GROUP"
+                width={120}
+                height={40}
+                priority
+                className="h-7 w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.2)]"
+              />
             </Link>
 
             <nav className="hidden items-center gap-2 md:flex">
@@ -99,7 +96,7 @@ export default function Header() {
                     {item.name}
 
                     <span
-                      className={`absolute right-4 left-4 -bottom-0.5 h-0.5 rounded-full bg-amber-500 transition-all duration-300 ${
+                      className={`absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-amber-500 transition-all duration-300 ${
                         isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
                       }`}
                     />
@@ -110,7 +107,7 @@ export default function Header() {
 
             <div className="hidden items-center gap-3 sm:flex">
               <a
-                href="https://wa.me/201000000000"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-green-500 hover:bg-green-50 hover:text-green-600"
@@ -157,18 +154,16 @@ export default function Header() {
         aria-hidden={!isMenuOpen}
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-lg font-black text-white">
-              ص
-            </div>
-
-            <div className="leading-tight">
-              <p className="font-black text-slate-900">الصباغ</p>
-              <p className="text-[0.68rem] uppercase tracking-[0.22em] text-slate-500">
-                EL SABBAGH
-              </p>
-            </div>
-          </div>
+          <Link href="/" className="flex items-center" onClick={closeMenu} aria-label="العودة للرئيسية">
+            <Image
+              src="/images/logo.png"
+              alt="AL-SABBAGH GROUP"
+              width={120}
+              height={40}
+              priority
+              className="h-8 w-auto object-contain"
+            />
+          </Link>
 
           <button
             type="button"
@@ -204,7 +199,7 @@ export default function Header() {
 
           <div className="space-y-3">
             <a
-              href="https://wa.me/201000000000"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 font-semibold text-green-700 transition hover:bg-green-100"
@@ -213,7 +208,12 @@ export default function Header() {
               <span>تواصل عبر واتساب</span>
             </a>
 
-            <Button href="#contact" variant="primary" className="flex w-full justify-center" onClick={closeMenu}>
+            <Button
+              href="#contact"
+              variant="primary"
+              className="flex w-full justify-center"
+              onClick={closeMenu}
+            >
               اطلب عرض سعر
             </Button>
           </div>

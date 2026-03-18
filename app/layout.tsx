@@ -22,17 +22,18 @@ export const viewport: Viewport = {
 
 /* ─── Metadata ─── */
 export const metadata: Metadata = {
-  metadataBase: new URL('https://elsabbagh-contracting.com'),
+  metadataBase: new URL('https://alsabbaghgroup.com'),
 
   title: {
-    default: 'شركة الصباغ للمقاولات العامة | El Sabbagh Contracting',
-    template: '%s | الصباغ للمقاولات',
+    default: 'AL-SABBAGH GROUP',
+    template: '%s | AL-SABBAGH GROUP',
   },
 
   description:
-    'شركة الصباغ للمقاولات العامة — متخصصون في جميع أعمال المقاولات والإنشاءات والتشطيبات. نقدم حلولاً متكاملة للمشاريع السكنية والتجارية بجودة عالية وتنفيذ احترافي في مصر.',
+    'AL-SABBAGH GROUP متخصصة في جميع أعمال المقاولات والإنشاءات والتشطيبات، وتقدم حلولاً متكاملة للمشاريع السكنية والتجارية بجودة عالية وتنفيذ احترافي في مصر.',
 
   keywords: [
+    'AL-SABBAGH GROUP',
     'مقاولات',
     'مقاولات عامة',
     'بناء وإنشاءات',
@@ -42,30 +43,31 @@ export const metadata: Metadata = {
     'ترميم مباني',
     'أعمال كهربائية',
     'سباكة وصرف صحي',
-    'الصباغ للمقاولات',
-    'El Sabbagh Contracting',
     'مقاول عام مصر',
     'مقاولات القاهرة',
+    'construction company egypt',
+    'general contracting egypt',
+    'finishing works egypt',
   ],
 
-  authors: [{ name: 'شركة الصباغ للمقاولات العامة', url: 'https://elsabbagh-contracting.com' }],
-  creator: 'شركة الصباغ للمقاولات العامة',
-  publisher: 'شركة الصباغ للمقاولات العامة',
+  authors: [{ name: 'AL-SABBAGH GROUP', url: 'https://alsabbaghgroup.com' }],
+  creator: 'AL-SABBAGH GROUP',
+  publisher: 'AL-SABBAGH GROUP',
 
   openGraph: {
     type: 'website',
     locale: 'ar_EG',
-    url: 'https://elsabbagh-contracting.com',
-    siteName: 'الصباغ للمقاولات',
-    title: 'شركة الصباغ للمقاولات العامة | El Sabbagh Contracting',
+    url: 'https://alsabbaghgroup.com',
+    siteName: 'AL-SABBAGH GROUP',
+    title: 'AL-SABBAGH GROUP',
     description:
-      'متخصصون في جميع أعمال المقاولات والإنشاءات والتشطيبات — جودة عالية وتنفيذ احترافي في مصر.',
+      'حلول متكاملة في أعمال المقاولات والإنشاءات والتشطيبات بجودة عالية وتنفيذ احترافي في مصر.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'شركة الصباغ للمقاولات العامة',
+        alt: 'AL-SABBAGH GROUP',
         type: 'image/png',
       },
     ],
@@ -73,9 +75,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: 'شركة الصباغ للمقاولات العامة',
+    title: 'AL-SABBAGH GROUP',
     description:
-      'متخصصون في جميع أعمال المقاولات والإنشاءات والتشطيبات — جودة عالية وتنفيذ احترافي في مصر.',
+      'حلول متكاملة في أعمال المقاولات والإنشاءات والتشطيبات بجودة عالية وتنفيذ احترافي في مصر.',
     images: ['/opengraph-image'],
   },
 
@@ -102,7 +104,7 @@ export const metadata: Metadata = {
 
   category: 'construction',
   alternates: {
-    canonical: 'https://elsabbagh-contracting.com',
+    canonical: 'https://alsabbaghgroup.com',
   },
 };
 
@@ -110,10 +112,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body className={`${cairo.className} ${cairo.variable} antialiased`}>
-        {/*
-          TopLoader يستخدم usePathname و useSearchParams
-          لازم يكون داخل Suspense في Next.js App Router
-        */}
         <Suspense fallback={null}>
           <TopLoader color="#f59e0b" height={3} />
         </Suspense>

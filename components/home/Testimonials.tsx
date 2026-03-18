@@ -73,14 +73,14 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-slate-950 py-20 text-white">
+    <section id="testimonials" className="relative overflow-hidden bg-slate-950 py-20 text-white md:py-24">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl" />
         <div className="absolute left-0 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-white/5 blur-3xl" />
       </div>
 
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <SectionTitle
             title="آراء عملائنا"
@@ -90,7 +90,7 @@ export default function Testimonials() {
 
         <div className="mx-auto mt-14 max-w-5xl">
           <div className="relative rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-xl md:p-8">
-            <div className="absolute -left-3 top-8 hidden rounded-2xl bg-emerald-500 p-4 text-white shadow-lg md:block">
+            <div className="absolute -left-3 top-8 hidden rounded-2xl bg-amber-500 p-4 text-white shadow-lg md:block">
               <FaQuoteLeft className="text-xl" />
             </div>
 
@@ -112,7 +112,7 @@ export default function Testimonials() {
                   <div className="flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/6 p-6">
                     <div>
                       <div className="mb-5 flex items-center gap-4">
-                        <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-2xl font-bold text-white shadow-lg">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-2xl font-bold text-white shadow-lg">
                           {getInitials(current.name)}
                         </div>
 
@@ -146,10 +146,10 @@ export default function Testimonials() {
                       transition={{ delay: 0.2, duration: 0.4 }}
                       className="mt-8 flex flex-wrap items-center gap-3"
                     >
-                      <div className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm text-emerald-300">
+                      <div className="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-sm text-amber-300">
                         جودة عالية
                       </div>
-                      <div className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-300">
+                      <div className="rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-2 text-sm text-orange-300">
                         التزام بالمواعيد
                       </div>
                       <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/75">
@@ -201,7 +201,7 @@ export default function Testimonials() {
                   aria-label={`Go to testimonial ${index + 1}`}
                   className={`h-3 rounded-full transition-all duration-300 ${
                     index === activeIndex
-                      ? 'w-10 bg-emerald-400'
+                      ? 'w-10 bg-amber-400'
                       : 'w-3 bg-white/25 hover:bg-white/40'
                   }`}
                 />
@@ -217,7 +217,7 @@ export default function Testimonials() {
               transition={{ duration: 0.5 }}
               className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center"
             >
-              <h4 className="text-3xl font-bold text-emerald-400">+15</h4>
+              <h4 className="text-3xl font-bold text-amber-400">+15</h4>
               <p className="mt-2 text-sm text-white/70">سنة خبرة</p>
             </motion.div>
 
@@ -228,7 +228,7 @@ export default function Testimonials() {
               transition={{ duration: 0.5, delay: 0.08 }}
               className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center"
             >
-              <h4 className="text-3xl font-bold text-emerald-400">+120</h4>
+              <h4 className="text-3xl font-bold text-amber-400">+120</h4>
               <p className="mt-2 text-sm text-white/70">مشروع منجز</p>
             </motion.div>
 
@@ -239,7 +239,7 @@ export default function Testimonials() {
               transition={{ duration: 0.5, delay: 0.16 }}
               className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center"
             >
-              <h4 className="text-3xl font-bold text-emerald-400">100%</h4>
+              <h4 className="text-3xl font-bold text-amber-400">100%</h4>
               <p className="mt-2 text-sm text-white/70">التزام بالجودة</p>
             </motion.div>
           </div>

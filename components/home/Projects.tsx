@@ -73,24 +73,13 @@ export default function Projects() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (selectedProjectIndex === null) return;
 
-      if (event.key === 'Escape') {
-        closeLightbox();
-      }
-
-      if (event.key === 'ArrowLeft') {
-        showNext();
-      }
-
-      if (event.key === 'ArrowRight') {
-        showPrev();
-      }
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showNext();
+      if (event.key === 'ArrowRight') showPrev();
     };
 
     window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProjectIndex, filteredProjects.length]);
 
   const selectedProject =
@@ -98,10 +87,10 @@ export default function Projects() {
 
   return (
     <>
-      <section id="projects" className="relative overflow-hidden bg-slate-50 py-20">
+      <section id="projects" className="relative overflow-hidden bg-slate-50 py-20 md:py-24">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-emerald-100 blur-3xl" />
-          <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-amber-100 blur-3xl" />
+          <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-emerald-100/80 blur-3xl" />
+          <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-amber-100/80 blur-3xl" />
         </div>
 
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
@@ -124,8 +113,8 @@ export default function Projects() {
                 }}
                 className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   activeFilter === filter.key
-                    ? 'border-emerald-500 bg-emerald-500 text-white shadow-lg'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-600'
+                    ? 'border-amber-500 bg-amber-500 text-white shadow-lg shadow-amber-500/20'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:text-amber-600'
                 }`}
               >
                 {filter.label}
@@ -215,7 +204,9 @@ function ProjectCard({ project, index, inView, onOpen }: ProjectCardProps) {
             </div>
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent" />
+
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-amber-500 via-orange-400 to-amber-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
           <div className="absolute right-4 top-4 flex flex-wrap gap-2">
             <span className="rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-slate-950 shadow-lg">

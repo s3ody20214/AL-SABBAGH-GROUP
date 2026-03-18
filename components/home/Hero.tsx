@@ -26,7 +26,7 @@ export default function Hero() {
         {!imageError ? (
           <Image
             src="/images/hero-bg.jpg"
-            alt="شركة الصباغ للمقاولات العامة"
+            alt="AL-SABBAGH GROUP"
             fill
             priority
             onError={() => setImageError(true)}
@@ -37,8 +37,8 @@ export default function Hero() {
           <div className="h-full w-full bg-[radial-gradient(circle_at_top_right,_rgba(245,158,11,0.18),_transparent_30%),linear-gradient(135deg,#020617_0%,#0f172a_45%,#1e293b_100%)]" />
         )}
 
-        <div className="absolute inset-0 bg-slate-950/75" />
-        <div className="absolute inset-0 bg-gradient-to-l from-slate-950/90 via-slate-950/65 to-slate-900/35" />
+        <div className="absolute inset-0 bg-slate-950/80" />
+        <div className="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/75 to-slate-900/45" />
       </div>
 
       <div className="absolute inset-0 opacity-15">
@@ -55,42 +55,47 @@ export default function Hero() {
       <motion.div
         animate={{ y: [0, -12, 0], x: [0, 8, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-24 right-16 h-44 w-44 rounded-full bg-amber-400/10 blur-3xl"
+        className="absolute top-24 right-16 h-44 w-44 rounded-full bg-amber-400/15 blur-3xl"
       />
       <motion.div
         animate={{ y: [0, 14, 0], x: [0, -10, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-20 left-10 h-52 w-52 rounded-full bg-sky-400/10 blur-3xl"
+        className="absolute bottom-20 left-10 h-52 w-52 rounded-full bg-sky-400/12 blur-3xl"
       />
+      <div className="absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-500/10 blur-[120px]" />
 
-      <div className="relative z-10 container mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-10 container mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr]">
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-2 text-sm text-amber-300 backdrop-blur-sm">
+
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/10 px-4 py-2 text-sm text-amber-300 backdrop-blur-sm">
             <FaShieldAlt className="text-xs" />
             <span>خبرة، جودة، والتزام في التنفيذ</span>
           </div>
 
-          <p className="mb-4 text-sm font-semibold tracking-[0.35em] text-amber-400">
-            EL SABBAGH CONTRACTING
+          <p className="mb-4 text-xs font-semibold tracking-[0.45em] text-amber-400 sm:text-sm">
+            AL-SABBAGH GROUP
           </p>
 
-          <h1 className="text-4xl leading-tight font-black sm:text-5xl lg:text-6xl">
-            شركة الصباغ
+          <h1 className="max-w-3xl text-4xl leading-[1.15] font-black sm:text-5xl lg:text-6xl">
+            حلول متكاملة في
             <br />
-            <span className="text-amber-400">للمقاولات العامة</span>
+            <span className="bg-gradient-to-l from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent">
+              المقاولات والإنشاءات
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            نقدم حلولًا متكاملة في جميع أعمال المقاولات والإنشاءات والتشطيبات، مع التزام كامل
-            بالجودة، الدقة، وتسليم المشاريع بأعلى مستوى من الاحترافية.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-[1.05rem]">
+            AL-SABBAGH GROUP تقدم خدمات احترافية في جميع أعمال المقاولات العامة،
+            الإنشاءات، التشطيبات، والترميم، مع التزام كامل بالجودة، الدقة، وتسليم
+            المشاريع بأعلى مستوى من الاحترافية.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button href="#projects" variant="primary" className="min-w-[170px]">
+            <Button href="#projects" variant="primary" className="min-w-[180px] shadow-lg">
               <FaBuilding className="text-base" />
               <span>استعرض مشاريعنا</span>
             </Button>
@@ -98,7 +103,7 @@ export default function Hero() {
             <Button
               href="#contact"
               variant="outline"
-              className="min-w-[170px] border-white/20 text-white hover:bg-white/10 hover:text-white"
+              className="min-w-[180px] border-white/20 text-white hover:bg-white/10 hover:text-white"
             >
               <FaPhoneAlt className="text-sm" />
               <span>اطلب عرض سعر</span>
@@ -147,28 +152,28 @@ export default function Hero() {
                   className="rounded-2xl border border-white/10 bg-white/10 p-6 transition-all duration-300 hover:bg-white/15"
                 >
                   <p className="text-3xl font-black text-amber-400 sm:text-4xl">
-  {stat.label === 'التزام بالجودة' ? (
-    <CountUp end={100} suffix="%" />
-  ) : stat.label === 'سنة خبرة' ? (
-    <CountUp end={15} prefix="+" />
-  ) : stat.label === 'مشروع منجز' ? (
-    <CountUp end={120} prefix="+" />
-  ) : stat.label === 'عميل سعيد' ? (
-    <CountUp end={60} prefix="+" />
-  ) : (
-    stat.value
-  )}
-</p>
+                    {stat.label === 'التزام بالجودة' ? (
+                      <CountUp end={100} suffix="%" />
+                    ) : stat.label === 'سنة خبرة' ? (
+                      <CountUp end={15} prefix="+" />
+                    ) : stat.label === 'مشروع منجز' ? (
+                      <CountUp end={120} prefix="+" />
+                    ) : stat.label === 'عميل سعيد' ? (
+                      <CountUp end={60} prefix="+" />
+                    ) : (
+                      stat.value
+                    )}
+                  </p>
                   <p className="mt-2 text-sm text-slate-200">{stat.label}</p>
                 </motion.div>
               ))}
             </div>
 
             <div className="mt-4 rounded-2xl border border-amber-400/15 bg-slate-950/35 p-5">
-              <p className="text-sm font-semibold text-amber-300">لماذا الصباغ؟</p>
+              <p className="text-sm font-semibold text-amber-300">لماذا AL-SABBAGH GROUP؟</p>
               <p className="mt-2 text-sm leading-7 text-slate-300">
-                لأننا نركز على جودة التنفيذ، وضوح التعامل، والالتزام الحقيقي بكل مرحلة من مراحل
-                المشروع من البداية وحتى التسليم.
+                لأننا نركز على جودة التنفيذ، وضوح التعامل، والمتابعة الدقيقة لكل
+                مرحلة من مراحل المشروع من البداية وحتى التسليم النهائي.
               </p>
 
               <a
